@@ -59,8 +59,10 @@
           };
 
           shellHook = ''
-            export CARGO_TARGET_DIR="${toString ./target}"
+            export CARGO_TARGET_DIR="$PWD/target"
             export TRUNK_BUILD_PUBLIC_URL="/"
+            alias site-dev="trunk serve"
+            alias site-build="trunk build --release"
 
             cat <<'EOF'
             Rust + WASM development shell
